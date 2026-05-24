@@ -1,0 +1,105 @@
+{
+  "dashboard_name": "Global Earthquake Analytics Dashboard",
+  "page_name": "Earthquake Analysis",
+  "dataset": {
+    "name": "Earthquake Analytics Enhanced",
+    "catalog": "youtube_dev",
+    "schema": "silver",
+    "query_file": "dataset_query.sql"
+  },
+  "widgets": [
+    {
+      "name": "Total Earthquakes",
+      "type": "counter",
+      "query": "COUNT(*)"
+    },
+    {
+      "name": "Average Magnitude",
+      "type": "counter",
+      "query": "AVG(mag)"
+    },
+    {
+      "name": "Maximum Magnitude",
+      "type": "counter",
+      "query": "MAX(mag)"
+    },
+    {
+      "name": "Moderate Risk Events",
+      "type": "counter",
+      "query": "COUNT(*) WHERE risk_level='Moderate Risk'"
+    },
+    {
+      "name": "Earthquake Distribution by Magnitude Class",
+      "type": "bar",
+      "x": "count(*)",
+      "y": "magnitude_class"
+    },
+    {
+      "name": "Depth Classification",
+      "type": "bar",
+      "x": "count(*)",
+      "y": "depth_class"
+    },
+    {
+      "name": "Global Earthquake Distribution",
+      "type": "symbol-map",
+      "coordinates": "longitude/latitude",
+      "size": "mag",
+      "color": "region"
+    },
+    {
+      "name": "Earthquakes Over Time",
+      "type": "line",
+      "x": "event_date",
+      "y": "count(*)"
+    },
+    {
+      "name": "Depth vs Magnitude",
+      "type": "scatter",
+      "x": "depth_km",
+      "y": "mag",
+      "color": "risk_level"
+    },
+    {
+      "name": "Risk Level Distribution",
+      "type": "pie",
+      "angle": "count(*)",
+      "color": "risk_level"
+    },
+    {
+      "name": "Top 10 Regions",
+      "type": "bar",
+      "x": "count(*)",
+      "y": "region"
+    },
+    {
+      "name": "Alert Level Distribution",
+      "type": "bar",
+      "x": "alert",
+      "y": "count(*)",
+      "filter": "alert IS NOT NULL"
+    },
+    {
+      "name": "Average Magnitude by Region",
+      "type": "bar",
+      "x": "avg(mag)",
+      "y": "region"
+    },
+    {
+      "name": "High Significance Events",
+      "type": "counter",
+      "query": "COUNT(*) WHERE sig >= 600"
+    },
+    {
+      "name": "Felt Events",
+      "type": "counter",
+      "query": "COUNT(*) WHERE felt > 0"
+    }
+  ],
+  "notes": [
+    "All widgets use the enhanced dataset with computed columns",
+    "Risk classification includes depth constraints (production fix applied)",
+    "Removed non-meaningful temporal patterns (day_of_week, hourly_pattern)",
+    "Dashboard runs with embedded credentials (Run As Owner)"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Bronze_Silver_Earthquake_Pipeline",
+  "storage": {
+    "catalog": "youtube_dev",
+    "schema": "silver"
+  },
+  "configuration": {
+    "photon": true,
+    "serverless": true,
+    "channel": "CURRENT",
+    "pipelineType": "WORKSPACE"
+  },
+  "libraries": [
+    {
+      "type": "glob",
+      "include": "/Workspace/earthquake_project/pipelines/**"
+    }
+  ],
+  "clusters": [],
+  "description": "Lakeflow Spark Declarative Pipeline for transforming earthquake data from Bronze to Silver layer"
+}

@@ -1,0 +1,25 @@
+# Python Dependencies for Earthquake Analytics Platform
+
+# Databricks SDK for API interactions
+databricks-sdk>=0.23.0
+
+# HTTP requests for API calls
+requests>=2.31.0
+
+# PySpark (provided by Databricks Runtime)
+# pyspark>=3.5.0  # Uncomment if running locally
+
+# Data manipulation (provided by Databricks Runtime)
+# pandas>=2.0.0   # Uncomment if running locally
+# numpy>=1.24.0   # Uncomment if running locally
+
+# Optional: For local development and testing
+# pytest>=7.4.0
+# black>=23.0.0
+# mypy>=1.5.0
+
+# Databricks CLI for deployment
+databricks-cli>=0.18.0
+
+# Note: Most dependencies are pre-installed in Databricks Runtime
+# Only install additional packages if needed for custom functionality
